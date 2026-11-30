@@ -1,5 +1,9 @@
 # Seal Plus for Windows 1.0.0
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MacReyhan/seal-plus-windows/main/docs/home.png" alt="Seal Plus for Windows" width="720" />
+</p>
+
 The first public release: a native Windows front end for [yt-dlp](https://github.com/yt-dlp/yt-dlp),
 inspired by the Android app [Seal Plus](https://github.com/MaheshTechnicals/Sealplus).
 
