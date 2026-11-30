@@ -1,0 +1,37 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Publish output
+publish/
+
+# Installer / release artifacts
+dist/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Bundled tools are downloaded, not committed (FFmpeg is ~220 MB)
+tools/*.exe
+tools/*.dll
+tools/*.zip
+tools/*.7z
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+*.part
+*.ytdl

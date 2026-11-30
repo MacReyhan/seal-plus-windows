@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="SealPlus.Views.HistoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="using:SealPlus.Converters"
+    Background="Transparent">
+
+    <Page.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
+    </Page.Resources>
+
+    <Grid Margin="36,18,36,26" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Spacing="3">
+                <TextBlock Text="History" Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock Text="{Binding Summary}" Style="{StaticResource BodyTextStyle}" />
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="Clear history"
+                    Style="{StaticResource GhostButtonStyle}"
+                    VerticalAlignment="Center"
+                    Click="OnClearAllClick" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource CardBorderStyle}"
+                        Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Spacing="10" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,48">
+                        <FontIcon Glyph="&#xE81C;" FontSize="28" Foreground="{StaticResource TextTertiaryBrush}"
+                                  HorizontalAlignment="Center" />
+                        <TextBlock Text="No history yet" Style="{StaticResource SectionTitleTextStyle}"
+                                   HorizontalAlignment="Center" />
+                        <TextBlock Text="Every finished download is recorded here so you can find the file again later."
+                                   Style="{StaticResource BodyTextStyle}" TextAlignment="Center" MaxWidth="380" />
+                    </StackPanel>
+                </Border>
+
+                <ItemsControl ItemsSource="{Binding Entries}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardBorderStyle}" Padding="18" Margin="0,0,0,12">
+                                <Grid ColumnSpacing="14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Width="92" Height="52" CornerRadius="8"
+                                            Background="{StaticResource SurfaceElevatedBrush}">
+                                        <FontIcon Glyph="{Binding KindGlyph}" FontSize="18"
+                                                  Foreground="{StaticResource TextTertiaryBrush}" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis" MaxLines="1"
+                                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                                        <TextBlock Text="{Binding Subtitle}" Style="{StaticResource CaptionTextStyle}" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"
+                                                VerticalAlignment="Center">
+                                        <Button Content="Open" Style="{StaticResource GhostButtonStyle}"
+                                                Padding="12,7" FontSize="12" Click="OnOpenClick"
+                                                Visibility="{Binding FileExists, Converter={StaticResource BoolToVis}}" />
+                                        <Button Content="Folder" Style="{StaticResource GhostButtonStyle}"
+                                                Padding="12,7" FontSize="12" Click="OnRevealClick" />
+                                        <Button Content="&#xE711;" FontFamily="Segoe MDL2 Assets"
+                                                Style="{StaticResource GhostButtonStyle}"
+                                                Padding="10,7" FontSize="12" Click="OnRemoveClick"
+                                                ToolTipService.ToolTip="Remove from history" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

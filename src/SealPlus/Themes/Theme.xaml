@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===================== WinUI theme overrides =====================
+         Must be the first property element in the dictionary, so the colours
+         below are written as literals rather than StaticResource lookups. -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#FF07070B" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="#FF0C0C14" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="#FF12121C" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="#FF191926" />
+            <SolidColorBrush x:Key="SolidBackgroundFillColorQuarternaryBrush" Color="#FF20202F" />
+            <SolidColorBrush x:Key="LayerFillColorDefaultBrush" Color="#FF12121C" />
+            <SolidColorBrush x:Key="LayerFillColorAltBrush" Color="#FF191926" />
+
+            <SolidColorBrush x:Key="CardBackgroundFillColorDefaultBrush" Color="#FF12121C" />
+            <SolidColorBrush x:Key="CardBackgroundFillColorSecondaryBrush" Color="#FF191926" />
+            <SolidColorBrush x:Key="CardStrokeColorDefaultBrush" Color="#FF24243A" />
+
+            <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#FFF2F2F7" />
+            <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#FFA0A0B8" />
+            <SolidColorBrush x:Key="TextFillColorTertiaryBrush" Color="#FF6E6E88" />
+            <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="#FF6E6E88" />
+
+            <SolidColorBrush x:Key="ControlFillColorDefaultBrush" Color="#FF171724" />
+            <SolidColorBrush x:Key="ControlFillColorSecondaryBrush" Color="#FF1E1E2E" />
+            <SolidColorBrush x:Key="ControlFillColorTertiaryBrush" Color="#FF13131D" />
+            <SolidColorBrush x:Key="ControlFillColorDisabledBrush" Color="#FF101018" />
+            <SolidColorBrush x:Key="ControlStrokeColorDefaultBrush" Color="#FF24243A" />
+            <SolidColorBrush x:Key="ControlStrokeColorSecondaryBrush" Color="#FF34344F" />
+            <SolidColorBrush x:Key="ControlStrokeColorTertiaryBrush" Color="#FF1E1E30" />
+            <SolidColorBrush x:Key="DividerStrokeColorDefaultBrush" Color="#FF24243A" />
+            <SolidColorBrush x:Key="SubtleFillColorSecondaryBrush" Color="#FF1C1C2A" />
+            <SolidColorBrush x:Key="SubtleFillColorTertiaryBrush" Color="#FF16161F" />
+
+            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FF0A0A11" />
+            <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#FF23233A" />
+            <SolidColorBrush x:Key="NavigationViewItemForeground" Color="#FFA0A0B8" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFF2F2F7" />
+
+            <SolidColorBrush x:Key="ButtonBackground" Color="#FF1C1C2B" />
+            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FF24243A" />
+            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FF2C2C46" />
+            <SolidColorBrush x:Key="ButtonForeground" Color="#FFF2F2F7" />
+            <SolidColorBrush x:Key="ButtonBorderBrush" Color="#FF24243A" />
+
+            <SolidColorBrush x:Key="TextControlBackground" Color="#FF141420" />
+            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FF181826" />
+            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FF171724" />
+            <SolidColorBrush x:Key="TextControlBorderBrush" Color="#FF24243A" />
+            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#FF34344F" />
+            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextControlForeground" Color="#FFF2F2F7" />
+            <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#FF6E6E88" />
+
+            <SolidColorBrush x:Key="SliderTrackFill" Color="#FF34344F" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackground" Color="#FF8B5CF6" />
+
+            <SolidColorBrush x:Key="ProgressBarBackground" Color="#FF22223A" />
+            <SolidColorBrush x:Key="ProgressBarForeground" Color="#FF8B5CF6" />
+
+            <SolidColorBrush x:Key="SystemControlBackgroundBaseLowBrush" Color="#FF12121C" />
+            <SolidColorBrush x:Key="ScrollBarThumbFill" Color="#FF3A3A55" />
+            <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#FF4A4A6B" />
+
+            <Color x:Key="SystemAccentColor">#FF8B5CF6</Color>
+            <Color x:Key="SystemAccentColorLight1">#FFA78BFA</Color>
+            <Color x:Key="SystemAccentColorDark1">#FF7C3AED</Color>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- ============================ Palette ============================ -->
+    <Color x:Key="AppBackgroundColor">#FF07070B</Color>
+    <Color x:Key="AppBackgroundAltColor">#FF0C0C14</Color>
+    <Color x:Key="SurfaceColor">#FF12121C</Color>
+    <Color x:Key="SurfaceElevatedColor">#FF191926</Color>
+    <Color x:Key="SurfaceHoverColor">#FF20202F</Color>
+    <Color x:Key="BorderColor">#FF24243A</Color>
+    <Color x:Key="BorderStrongColor">#FF34344F</Color>
+
+    <Color x:Key="TextPrimaryColor">#FFF2F2F7</Color>
+    <Color x:Key="TextSecondaryColor">#FFA0A0B8</Color>
+    <Color x:Key="TextTertiaryColor">#FF6E6E88</Color>
+
+    <Color x:Key="AccentStartColor">#FF5B47E5</Color>
+    <Color x:Key="AccentEndColor">#FF8B5CF6</Color>
+    <Color x:Key="AccentColor">#FF8B5CF6</Color>
+    <Color x:Key="SuccessColor">#FF3DDC97</Color>
+    <Color x:Key="DangerColor">#FFFF5C7A</Color>
+    <Color x:Key="WarnColor">#FFFFB454</Color>
+
+    <!-- ============================ Brushes ============================ -->
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource AppBackgroundColor}" />
+    <SolidColorBrush x:Key="AppBackgroundAltBrush" Color="{StaticResource AppBackgroundAltColor}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="{StaticResource SurfaceElevatedColor}" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="WarnBrush" Color="{StaticResource WarnColor}" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#2E8B5CF6" />
+    <SolidColorBrush x:Key="WhiteOverlay08Brush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="WhiteOverlay14Brush" Color="#24FFFFFF" />
+
+    <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource AccentStartColor}" Offset="0" />
+        <GradientStop Color="{StaticResource AccentEndColor}" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AccentGradientHorizontalBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="{StaticResource AccentStartColor}" Offset="0" />
+        <GradientStop Color="{StaticResource AccentEndColor}" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CardGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF161623" Offset="0" />
+        <GradientStop Color="#FF11111B" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AccentTextGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FFA78BFA" Offset="0" />
+        <GradientStop Color="#FF60A5FA" Offset="1" />
+    </LinearGradientBrush>
+
+    <RadialGradientBrush x:Key="GlowPurpleBrush" Center="0.5,0.5" GradientOrigin="0.5,0.5"
+                         RadiusX="0.5" RadiusY="0.5" MappingMode="RelativeToBoundingBox">
+        <GradientStop Color="#6E5B47E5" Offset="0" />
+        <GradientStop Color="#2A5B47E5" Offset="0.55" />
+        <GradientStop Color="#005B47E5" Offset="1" />
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="GlowBlueBrush" Center="0.5,0.5" GradientOrigin="0.5,0.5"
+                         RadiusX="0.5" RadiusY="0.5" MappingMode="RelativeToBoundingBox">
+        <GradientStop Color="#5560A5FA" Offset="0" />
+        <GradientStop Color="#1E60A5FA" Offset="0.55" />
+        <GradientStop Color="#0060A5FA" Offset="1" />
+    </RadialGradientBrush>
+
+    <!-- ============================ Typography ============================ -->
+    <FontFamily x:Key="DisplayFont">Segoe UI Variable Display</FontFamily>
+    <FontFamily x:Key="TextFont">Segoe UI Variable Text</FontFamily>
+
+    <Style x:Key="DisplayTitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="PageTitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="SectionTitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="BodyTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="CaptionTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource TextTertiaryBrush}" />
+    </Style>
+
+    <Style x:Key="LabelTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="CharacterSpacing" Value="80" />
+        <Setter Property="Foreground" Value="{StaticResource TextTertiaryBrush}" />
+    </Style>
+
+    <!-- ============================ Cards ============================ -->
+    <Style x:Key="CardBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource CardGradientBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <!-- ============================ Buttons ============================ -->
+    <Style x:Key="GradientButtonStyle" TargetType="Button">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="22,11" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid x:Name="Root" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                        <Setter Target="Root.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                        <Setter Target="Root.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                        <Setter Target="Root.Opacity" Value="0.82" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                        <Setter Target="Root.Opacity" Value="0.4" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border CornerRadius="{TemplateBinding CornerRadius}" Background="{StaticResource AccentGradientBrush}" />
+                        <Border x:Name="HoverOverlay" CornerRadius="{TemplateBinding CornerRadius}"
+                                Background="{StaticResource WhiteOverlay14Brush}" Opacity="0" />
+                        <ContentPresenter x:Name="ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GhostButtonStyle" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="18,10" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid x:Name="Root" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                        <Setter Target="Root.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                        <Setter Target="Root.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                        <Setter Target="Root.Opacity" Value="0.75" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                        <Setter Target="Root.Opacity" Value="0.35" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border CornerRadius="{TemplateBinding CornerRadius}" Background="{StaticResource SurfaceElevatedBrush}"
+                                BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" />
+                        <Border x:Name="HoverOverlay" CornerRadius="{TemplateBinding CornerRadius}"
+                                Background="{StaticResource WhiteOverlay08Brush}" Opacity="0" />
+                        <ContentPresenter x:Name="ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DangerGhostButtonStyle" TargetType="Button" BasedOn="{StaticResource GhostButtonStyle}">
+        <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+    </Style>
+
+    <!-- Segmented pill toggle used for Video / Audio -->
+    <Style x:Key="PillToggleStyle" TargetType="ToggleButton">
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="20,8" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid x:Name="Root" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <!-- WinUI's ToggleButton uses a single CommonStates group;
+                                 there is no "Unchecked" state, Normal means unchecked. -->
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="0" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="0" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="0" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="0" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Checked">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="1" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="CheckedPointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="1" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="CheckedPressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="1" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="CheckedDisabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="1" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Indeterminate">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="0" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="IndeterminatePointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="0" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="IndeterminatePressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="0" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="IndeterminateDisabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="CheckedBg.Opacity" Value="0" />
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border x:Name="CheckedBg" CornerRadius="{TemplateBinding CornerRadius}"
+                                Background="{StaticResource AccentGradientHorizontalBrush}" Opacity="0" />
+                        <Border x:Name="HoverOverlay" CornerRadius="{TemplateBinding CornerRadius}"
+                                Background="{StaticResource WhiteOverlay08Brush}" Opacity="0" />
+                        <ContentPresenter x:Name="ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================ TextBox ============================ -->
+    <Style x:Key="SealTextBoxStyle" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="14,12" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Background" Value="{StaticResource SurfaceElevatedBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="PlaceholderForeground" Value="{StaticResource TextTertiaryBrush}" />
+    </Style>
+
+    <!-- ============================ ListView item ============================ -->
+    <Style x:Key="PlainListViewItemStyle" TargetType="ListViewItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <Grid x:Name="Root" Background="Transparent" CornerRadius="{TemplateBinding CornerRadius}">
+                        <VisualStateManager.VisualStateGroups>
+                            <!-- ListViewItem drives all of these from CommonStates.
+                                 Every state resets both overlays so no stale opacity sticks. -->
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                        <Setter Target="SelectedOverlay.Opacity" Value="0" />
+                                        <Setter Target="Root.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                        <Setter Target="SelectedOverlay.Opacity" Value="0" />
+                                        <Setter Target="Root.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                        <Setter Target="SelectedOverlay.Opacity" Value="0" />
+                                        <Setter Target="Root.Opacity" Value="0.9" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                        <Setter Target="SelectedOverlay.Opacity" Value="1" />
+                                        <Setter Target="Root.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PointerOverSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                        <Setter Target="SelectedOverlay.Opacity" Value="1" />
+                                        <Setter Target="Root.Opacity" Value="1" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PressedSelected">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="1" />
+                                        <Setter Target="SelectedOverlay.Opacity" Value="1" />
+                                        <Setter Target="Root.Opacity" Value="0.9" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="HoverOverlay.Opacity" Value="0" />
+                                        <Setter Target="SelectedOverlay.Opacity" Value="0" />
+                                        <Setter Target="Root.Opacity" Value="0.4" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          ContentTransitions="{TemplateBinding ContentTransitions}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          HorizontalAlignment="Stretch"
+                                          VerticalAlignment="Stretch" />
+
+                        <Border x:Name="HoverOverlay"
+                                Background="{StaticResource WhiteOverlay08Brush}"
+                                CornerRadius="12"
+                                Opacity="0"
+                                IsHitTestVisible="False" />
+
+                        <!-- Opaque row cards hide the ListViewItem's own selection fill,
+                             so the highlight is drawn on top of the content. -->
+                        <Border x:Name="SelectedOverlay"
+                                Background="{StaticResource AccentSoftBrush}"
+                                BorderBrush="{StaticResource AccentBrush}"
+                                BorderThickness="2"
+                                CornerRadius="12"
+                                Opacity="0"
+                                IsHitTestVisible="False" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

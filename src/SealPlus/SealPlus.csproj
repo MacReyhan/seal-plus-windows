@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>SealPlus</RootNamespace>
+    <AssemblyName>SealPlus</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>false</SelfContained>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <EnableDefaultPageItems>true</EnableDefaultPageItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- yt-dlp / ffmpeg sidecars live in <repo>/tools. Copy them next to the exe on publish only,
+       so day-to-day builds stay fast (ToolService also walks up to find the repo tools folder). -->
+  <ItemGroup>
+    <_SidecarFiles Include="$(MSBuildThisFileDirectory)..\..\tools\**\*.*" />
+  </ItemGroup>
+
+  <Target Name="CopySidecarsOnPublish" AfterTargets="Publish" Condition="'@(_SidecarFiles)' != ''">
+    <Copy SourceFiles="@(_SidecarFiles)" DestinationFolder="$(PublishDir)tools\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- The WinUI SDK writes the compiled XAML (.xbf) and the resource index (.pri)
+       straight to $(OutDir); `dotnet publish` does not pick them up on its own. -->
+  <Target Name="CopyXamlArtifactsOnPublish" AfterTargets="Publish" Condition="Exists('$(OutDir)SealPlus.pri')">
+    <ItemGroup>
+      <_XamlArtifact Include="$(OutDir)SealPlus.pri" />
+      <_XamlArtifact Include="$(OutDir)**\*.xbf" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_XamlArtifact)"
+          DestinationFiles="@(_XamlArtifact->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
